@@ -36,6 +36,7 @@ jobs:
         distro:
           - ubuntu2204
           - ubuntu2404
+          - ubuntu2604
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
