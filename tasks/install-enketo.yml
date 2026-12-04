@@ -64,12 +64,14 @@
     dest: "{{ enketo_codebase_path }}"
     src: "{{ enketo_checkout_path }}"
 
-- name: Install npm Dependencies in package.json  # noqa: ignore-errors
+- name: Install npm Dependencies in package.json
   become: true
   become_user: "{{ enketo_user }}"
   ansible.builtin.shell: "env PATH=/home/enketo/.nvm/versions/node/{{ enketo_node_version }}/bin:$PATH yarn workspace enketo-express install"
   changed_when: true
-  ignore_errors: true
+  environment:
+    # The libxml copy vendored by libxslt's native module does not compile as C23, the GCC 15 default
+    CFLAGS: "-std=gnu17"
   args:
     chdir: "{{ enketo_checkout_path }}"
 
