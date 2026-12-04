@@ -64,12 +64,11 @@
     dest: "{{ enketo_codebase_path }}"
     src: "{{ enketo_checkout_path }}"
 
-- name: Install npm Dependencies in package.json  # noqa: ignore-errors
+- name: Install npm Dependencies in package.json
   become: true
   become_user: "{{ enketo_user }}"
   ansible.builtin.shell: "env PATH=/home/enketo/.nvm/versions/node/{{ enketo_node_version }}/bin:$PATH yarn workspace enketo-express install"
   changed_when: true
-  ignore_errors: true
   args:
     chdir: "{{ enketo_checkout_path }}"
 
