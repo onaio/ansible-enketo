@@ -1,0 +1,14 @@
+---
+- name: Prepare
+  hosts: all
+  tasks:
+    - name: Install Redis for Enketo to connect to
+      ansible.builtin.apt:
+        name: redis-server
+        update_cache: true
+
+    - name: Start Redis
+      ansible.builtin.service:
+        name: redis-server
+        state: started
+        enabled: true

@@ -28,3 +28,31 @@
       check_mode: true
       register: conf
       failed_when: (conf is changed) or (conf is failed)
+
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
+    - name: Check that the enketo service is running
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['enketo.service'].state == 'running'
+
+    - name: Wait for Enketo to listen on its port
+      ansible.builtin.wait_for:
+        port: 8005
+        timeout: 120
+
+    - name: Request the Enketo home page
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8005/"
+        status_code: 200
+
+    - name: Read the deployed enketo-express package.json
+      ansible.builtin.slurp:
+        src: "/home/enketo/app/packages/enketo-express/package.json"
+      register: enketo_package
+
+    - name: Check that the deployed Enketo version is 7.6.1
+      ansible.builtin.assert:
+        that:
+          - (enketo_package.content | b64decode | from_json).version == '7.6.1'
