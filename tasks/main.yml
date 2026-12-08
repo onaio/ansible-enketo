@@ -1,7 +1,7 @@
 ---
 - name: Install Ubuntu related packages
   ansible.builtin.include_tasks: ubuntu.yml
-  when: ansible_distribution == 'Ubuntu'
+  when: ansible_facts['distribution'] == 'Ubuntu'
 
 - name: Add Enketo System User
   ansible.builtin.user:

@@ -18,7 +18,7 @@
     - { "package": "grunt-cli", "version": "{{ enketo_grunt_cli_version }}" }
     - { "package": "yarn", "version": "{{ enketo_yarn_version }}" }
   environment:
-    PATH: "{{ enketo_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ enketo_node_dir }}/bin:{{ ansible_facts['env'].PATH }}"
 
 - name: Install node-gyp
   become: true
@@ -26,7 +26,7 @@
   ansible.builtin.command: npm install -g node-gyp
   changed_when: true
   environment:
-    PATH: "{{ enketo_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ enketo_node_dir }}/bin:{{ ansible_facts['env'].PATH }}"
 
 - name: Install libxmljs
   become: true
@@ -34,4 +34,4 @@
   ansible.builtin.command: npm install -g libxmljs
   changed_when: true
   environment:
-    PATH: "{{ enketo_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ enketo_node_dir }}/bin:{{ ansible_facts['env'].PATH }}"

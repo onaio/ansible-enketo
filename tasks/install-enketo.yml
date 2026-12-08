@@ -92,7 +92,7 @@
   failed_when: false
   when: enketo_pm2_path is defined
   environment:
-    PATH: "{{ enketo_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ enketo_node_dir }}/bin:{{ ansible_facts['env'].PATH }}"
     HOME: "{{ enketo_home }}"
   tags:
     - run-app
