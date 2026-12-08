@@ -15,6 +15,9 @@
     },
     "timeout": {{ enketo_timeout }},
     "encryption key": "{{ enketo_api_salt }}",
+{% if enketo_less_secure_encryption_key | default('') | length > 0 %}
+    "less secure encryption key": {{ enketo_less_secure_encryption_key | to_json }},
+{% endif %}
     "default theme": "{{ enketo_supported_themes | first }}",
     "themes supported":[{% for theme in enketo_supported_themes %}"{{ theme }}"{% if loop.index != loop.length %}, {% endif %}{% endfor %}],
     "base path": "",
@@ -28,6 +31,7 @@
     "analytics": "google",
     "google": {
         "analytics": {
+            "measurementId": "{{ enketo_google_analytics_measurement_id }}",
             "ua": "{{ enketo_google_analytics_ua }}",
             "domain": "{{ enketo_google_analytics_domain }}"
         },
@@ -56,12 +60,12 @@
         "main": {
             "host": "{{ enketo_redis_main_host }}",
             "port": "{{ enketo_redis_main_port }}",
-            "password": {{ enketo_redis_main_password }}
+            "password": {{ "null" if (enketo_redis_main_password is none or enketo_redis_main_password | string in ["null", ""]) else (enketo_redis_main_password if (enketo_redis_main_password is string and enketo_redis_main_password is match('^".*"$')) else enketo_redis_main_password | to_json) }}
         },
         "cache": {
             "host": "{{ enketo_redis_cache_host }}",
             "port": "{{ enketo_redis_cache_port }}",
-            "password": {{ enketo_redis_cache_password }}
+            "password": {{ "null" if (enketo_redis_cache_password is none or enketo_redis_cache_password | string in ["null", ""]) else (enketo_redis_cache_password if (enketo_redis_cache_password is string and enketo_redis_cache_password is match('^".*"$')) else enketo_redis_cache_password | to_json) }}
         }
     },
     "logo": {

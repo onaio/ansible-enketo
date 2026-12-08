@@ -23,7 +23,7 @@
     dest: "{{ enketo_checkout_path }}/packages/enketo-express/config/config.json"
     owner: "{{ enketo_user }}"
     group: "{{ enketo_group }}"
-    mode: "0644"
+    mode: "0640"
 
 - name: Replace Enketo offline color for form header
   become: true
