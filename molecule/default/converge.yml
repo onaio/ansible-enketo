@@ -12,3 +12,5 @@
         enketo_offline_color_hexcode: "#0b77c2"
         enketo_primary_color_hexcode: "#0b77c2"
         enketo_darker_color_hexcode: "#0087BE"
+        enketo_less_secure_encryption_key: "molecule-less-secure-key"
+        enketo_google_analytics_ua: "G-MOLECULE"

@@ -20,6 +20,26 @@
       ansible.builtin.fail:
       when: not config_file.stat.pw_name == "enketo"
 
+    - name: Check that the config file is not world-readable
+      ansible.builtin.assert:
+        that:
+          - config_file.stat.mode == "0640"
+
+    - name: Read the rendered config file
+      ansible.builtin.slurp:
+        src: "/home/enketo/app/packages/enketo-express/config/config.json"
+      register: config_content
+
+    - name: Check the rendered config values
+      vars:
+        config: "{{ config_content.content | b64decode | from_json }}"
+      ansible.builtin.assert:
+        that:
+          - config['less secure encryption key'] == 'molecule-less-secure-key'
+          - config.google.analytics.measurementId == 'G-MOLECULE'
+          - config.redis.main.password is none
+          - config.redis.cache.password is none
+
     - name: Ensure submissions configuration is set to lowercase
       ansible.builtin.lineinfile:
         name: "/home/enketo/app/packages/enketo-express/config/config.json"

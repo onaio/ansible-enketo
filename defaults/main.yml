@@ -87,6 +87,7 @@ enketo_maps:
     attribution: "Map data © <a href='http://openstreetmap.org'>OpenStreetMap</a> contributors"
 enketo_google_analytics_ua: ""
 enketo_google_analytics_domain: ""
+enketo_google_analytics_measurement_id: "{{ enketo_google_analytics_ua }}"
 enketo_google_api_key: ""
 enketo_piwik_anaytics_tracker_url: ""
 enketo_piwik_anaytics_site_id: ""
@@ -99,6 +100,8 @@ enketo_init_system: "upstart"
 enketo_enable_submission_logging: false
 enketo_api_salt: ""
 enketo_api_token: ""
+# Changing this changes existing view-only and single-submission URLs
+enketo_less_secure_encryption_key: ""
 test: false
 
 ip_filtering:
