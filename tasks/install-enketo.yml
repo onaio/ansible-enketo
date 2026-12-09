@@ -69,6 +69,8 @@
   become_user: "{{ enketo_user }}"
   ansible.builtin.shell: "env PATH=/home/enketo/.nvm/versions/node/{{ enketo_node_version }}/bin:$PATH yarn workspace enketo-express install"
   changed_when: true
+  # Check mode does not clone the release, so its directory does not exist.
+  when: not ansible_check_mode
   environment:
     # The libxml copy vendored by libxslt's native module does not compile as C23, the GCC 15 default
     CFLAGS: "-std=gnu17"
@@ -80,6 +82,7 @@
   become_user: "{{ enketo_user }}"
   ansible.builtin.shell: "env PATH=/home/enketo/.nvm/versions/node/{{ enketo_node_version }}/bin:$PATH yarn workspaces run build"
   changed_when: true
+  when: not ansible_check_mode
   args:
     chdir: "{{ enketo_checkout_path }}"
 
